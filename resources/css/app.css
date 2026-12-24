@@ -1,0 +1,134 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../config/site.php';
+
+@theme {
+    --font-sans: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #000000;
+    --color-panel: #1d1d1d;
+    --color-card: #0d0d0d;
+    --color-line: #2c2c2c;
+    --color-muted: #c9c9c9;
+
+    --color-gold: #c29846;
+    --color-gold-light: #f3e397;
+    --color-gold-dark: #a86f19;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-ink font-sans text-muted antialiased;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-bold text-white;
+    }
+}
+
+/* The signature gold gradient used for the top bar, buttons and footer strip. */
+@utility bg-gold-gradient {
+    background-image: linear-gradient(90deg, var(--color-gold-light) 0%, var(--color-gold-dark) 50%, var(--color-gold-light) 100%);
+    background-size: 200% 100%;
+}
+
+@utility text-gold-gradient {
+    background-image: linear-gradient(90deg, var(--color-gold-light), var(--color-gold), var(--color-gold-dark));
+    background-clip: text;
+    color: transparent;
+}
+
+@layer components {
+    .btn-gold {
+        @apply bg-gold-gradient inline-flex items-center justify-center gap-2 rounded-[10px] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-black/40 transition-[background-position,transform] duration-500 hover:-translate-y-0.5;
+        text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    }
+
+    .btn-gold:hover {
+        background-position: 100% 0;
+    }
+
+    .container-site {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .section {
+        @apply py-16 sm:py-20 lg:py-24;
+    }
+
+    .prose-site p {
+        @apply mb-5 leading-8;
+    }
+
+    .prose-site h2 {
+        @apply mt-10 mb-4 text-2xl sm:text-3xl;
+    }
+
+    .prose-site h3 {
+        @apply mt-6 mb-3 text-lg text-gold;
+    }
+
+    .prose-site ul {
+        @apply mb-6 space-y-2 pl-1;
+    }
+
+    .prose-site li {
+        @apply relative pl-6 leading-7;
+    }
+
+    .prose-site li::before {
+        content: '';
+        @apply absolute top-[0.7rem] left-0 size-2 rotate-45 bg-gold;
+    }
+
+    .prose-site ol {
+        @apply mb-6 list-decimal space-y-3 pl-6 marker:font-bold marker:text-gold;
+    }
+
+    .prose-site ol li {
+        @apply pl-2;
+    }
+
+    .prose-site ol li::before {
+        content: none;
+    }
+
+    .prose-site hr {
+        @apply my-10 border-line;
+    }
+
+    .prose-site strong {
+        @apply font-semibold text-white;
+    }
+
+    .form-input {
+        @apply w-full rounded-lg border border-line bg-card px-4 py-3 text-white placeholder:text-neutral-500 focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none;
+    }
+}
+
+/* Hero slider */
+[data-slide] {
+    transition: opacity 1s ease;
+}
+
+[data-slide] img {
+    transition: transform 7s ease;
+}
+
+[data-slide].is-active img {
+    transform: scale(1.08);
+}
+
+/* Horizontal carousels without visible scrollbars */
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
