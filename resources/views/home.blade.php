@@ -129,27 +129,40 @@
     {{-- Testimonials --}}
     <section class="section bg-panel">
         <div class="container-site">
-            <x-section-heading eyebrow="Testimonials" title="Client’s Testimonials" />
+            <div data-slider data-interval="7000" aria-roledescription="carousel" aria-label="Client testimonials"
+                class="rounded-xl bg-ink px-6 py-12 sm:px-16 sm:py-16">
+                <h2 class="text-center text-3xl sm:text-4xl">Client’s Testimonials</h2>
+                <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-gold-gradient"></span>
 
-            <div class="mt-14 columns-1 gap-6 md:columns-2">
-                @foreach (config('site.testimonials') as $review)
-                    <figure class="mb-6 break-inside-avoid rounded-xl border border-line bg-ink p-8">
-                        <svg class="size-10 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7.2 4 10 4 14v4h6v-6H7c0-2.3 1.3-4 3.5-5zm10 0C16.5 7.2 14 10 14 14v4h6v-6h-3c0-2.3 1.3-4 3.5-5z"/></svg>
-                        <div class="mt-3 flex gap-1 text-gold" aria-label="5 out of 5 stars">
-                            @for ($s = 0; $s < 5; $s++)
-                                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
-                            @endfor
-                        </div>
-                        <blockquote class="mt-5 text-[15px] leading-8">“{{ $review['text'] }}”</blockquote>
-                        <figcaption class="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                            <span class="bg-gold-gradient grid size-11 place-items-center rounded-full font-bold text-white">{{ mb_substr($review['name'], 0, 1) }}</span>
-                            <span>
-                                <span class="block font-bold text-white">{{ $review['name'] }}</span>
-                                <span class="block text-sm text-gold">Client</span>
-                            </span>
-                        </figcaption>
-                    </figure>
-                @endforeach
+                <div class="relative mx-auto mt-10 max-w-4xl">
+                    <svg class="absolute -top-2 -left-1 size-10 text-white/15 sm:-left-10 sm:size-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7.2 4 10 4 14v4h6v-6H7c0-2.3 1.3-4 3.5-5zm10 0C16.5 7.2 14 10 14 14v4h6v-6h-3c0-2.3 1.3-4 3.5-5z"/></svg>
+
+                    {{-- All slides share one grid cell, so the box is as tall as the longest review and never jumps. --}}
+                    <div class="grid">
+                        @foreach (config('site.testimonials') as $i => $review)
+                            <figure data-slide aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.testimonials')) }}"
+                                @class(['col-start-1 row-start-1 flex flex-col items-center justify-center text-center', 'opacity-100' => $i === 0, 'opacity-0' => $i !== 0])>
+                                <blockquote class="text-[15px] leading-8 text-neutral-200 italic sm:text-base">{{ $review['text'] }}</blockquote>
+                                <div class="mt-6 flex gap-1 text-gold" role="img" aria-label="5 out of 5 stars">
+                                    @for ($s = 0; $s < 5; $s++)
+                                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
+                                    @endfor
+                                </div>
+                                <figcaption class="mt-5">
+                                    <span class="block text-lg font-bold text-white">{{ $review['name'] }}</span>
+                                    <span class="mt-1 block text-sm text-neutral-400">Client</span>
+                                </figcaption>
+                            </figure>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="mt-10 flex justify-center gap-3">
+                    @foreach (config('site.testimonials') as $i => $review)
+                        <button type="button" data-slide-dot aria-label="Show testimonial {{ $i + 1 }}"
+                            class="h-2.5 w-2.5 rounded-full bg-white/30 transition-all aria-[current=true]:w-8 aria-[current=true]:bg-gold"></button>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>

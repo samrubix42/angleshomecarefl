@@ -2,7 +2,7 @@
 
 @php($date = \Illuminate\Support\Carbon::parse($blog['date']))
 
-<article {{ $attributes->class('group flex flex-col overflow-hidden rounded-xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-gold/60') }}>
+<article {{ $attributes->class('group relative flex flex-col overflow-hidden rounded-xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-gold/60') }}>
     <a href="{{ route('blogs.show', $slug) }}" class="relative block aspect-[16/10] overflow-hidden" tabindex="-1" aria-hidden="true">
         <img src="{{ asset($blog['image']) }}" alt="" loading="lazy" width="600" height="375"
             class="size-full object-cover transition duration-700 group-hover:scale-105">
