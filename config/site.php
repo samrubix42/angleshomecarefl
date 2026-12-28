@@ -14,6 +14,15 @@ return [
     'phone' => '+1 352 729 5459',
     'phone_href' => '+13527295459',
     'email' => env('SITE_CONTACT_EMAIL', 'info@angelshomecarefl.com'),
+
+    /*
+    | Who gets an email when a form is submitted (set in .env, comma-separate several addresses).
+    | Contact enquiries and career applications go to separate inboxes.
+    */
+    'notify' => [
+        'contact' => array_values(array_filter(array_map('trim', explode(',', (string) env('CONTACT_MAIL_TO', 'info@angelshomecarefl.com'))))),
+        'careers' => array_values(array_filter(array_map('trim', explode(',', (string) env('CAREERS_MAIL_TO', 'info@angelshomecarefl.com'))))),
+    ],
     'address' => '3400, CR 19-A, Mt Dora, FL 32757, U. S.',
     'tagline' => 'We provide personalized, non-medical care for seniors and individuals at home, ensuring their safety, independence, and comfort with our compassionate, rigorously trained caregivers.',
     'map_embed' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3496.1706149012844!2d-81.64501039999999!3d28.8039891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e7a3a616e31e15%3A0xf9e4d888116a92df!2sAngels%20Around%20You%20Home%20Care%20LLC!5e0!3m2!1sen!2sus!4v1734009975248!5m2!1sen!2sus',
@@ -186,33 +195,6 @@ return [
         ['name' => 'Tina D.', 'text' => 'Dr Raj and the Clinical staff at Angels Around You Home Care were quick to respond, flexible and available anytime we needed a care companion. Day or Night schedules available with timely notification. This team has worked diligently to be there for us to help provide basic private duty home care for my mother when I was not able to. Helping to put my mind at ease as I can work from home while caring for my mother. They truly help fill in for my family when necessary.'],
         ['name' => 'Alpa D.', 'text' => 'Angels Around You is a gem. We needed around the clock care for my dad and Dr Raj and his company came through for us. All of the home aides who came provided such gentle and loving care to my dad, especially Kat. Dr Raj and his wife Stephanie went above and beyond to make sure our needs were covered and that we were satisfied with the care we were getting. The best part is their flexible scheduling which allows you to schedule fewer than 4 hour chunks at a time. I highly recommend Angels Around You.'],
         ['name' => 'Swati T.', 'text' => 'For the past 18 months, Angels Around You Home Care has been helping me with my elderly mother so she can continue to live at the independent retirement community she loves. She has numerous health issues and is also somewhat of a challenging personality. However, the agency has been extremely patient, kind, and responsive to changes in her situation and needs. I have been impressed at how hard they try to find a great fit for a caretaker for Mom. Their communication has been excellent - they keep me updated with any changes to the caretaker who will be going to Mom as well as any issues the caretakers may be encountering. Every agent with whom I have spoken has been extremely compassionate and understanding. I would strongly recommend this agency to anyone who has an elderly loved one who needs assistance. Thank you for all you do, Angels!'],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Blog posts (slug => details). Bodies live in resources/views/blogs/posts.
-    |--------------------------------------------------------------------------
-    */
-
-    'blogs' => [
-        'the-role-of-in-home-care-in-alzheimers-and-dementia-support' => [
-            'title' => 'The Role of In-Home Care in Alzheimer’s and Dementia Support',
-            'image' => 'images/blog-alzheimers.jpg',
-            'date' => '2025-03-15',
-            'excerpt' => 'Caring for a loved one with Alzheimer’s or dementia can be an emotionally and physically challenging experience.',
-        ],
-        'how-home-care-improves-recovery-after-surgery-or-hospital-stays' => [
-            'title' => 'How Home Care Improves Recovery After Surgery or Hospital Stays',
-            'image' => 'images/blog-recovery.jpg',
-            'date' => '2025-03-15',
-            'excerpt' => 'Recovering from surgery or a hospital stay can be challenging for anyone, but for seniors, the process often requires additional support.',
-        ],
-        '5-signs-its-time-to-consider-in-home-care-for-your-loved-one' => [
-            'title' => '5 Signs It’s Time to Consider In-Home Care for Your Loved One',
-            'image' => 'images/blog-5-signs.jpg',
-            'date' => '2025-03-15',
-            'excerpt' => 'As our loved ones age, it’s natural for their needs to evolve. While we all want our seniors to maintain their independence, there may come a time when in-home care becomes necessary.',
-        ],
     ],
 
 ];

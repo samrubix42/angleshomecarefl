@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Enquiry;
+use App\Models\JobApplication;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
@@ -164,4 +165,25 @@ test('delete buttons open the confirm modal instead of deleting straight away', 
         ->assertSee('aria-labelledby="confirm-title"', false)
         ->assertSee("\$dispatch('confirm'", false)
         ->assertDontSee('wire:confirm', false);
+});
+
+test('enquiries and applications can be deleted from their lists', function () {
+    $this->actingAs(User::factory()->create(['is_admin' => true]));
+    $enquiry = Enquiry::factory()->create(['name' => 'List Delete Person']);
+    $application = JobApplication::factory()->create(['name' => 'List Delete Applicant']);
+
+    Livewire::test('pages::admin.enquiries.index')
+        ->assertSeeHtml("\$wire.delete({$enquiry->id})")
+        ->call('delete', $enquiry->id)
+        ->assertDispatched('notify')
+        ->assertDontSee('List Delete Person');
+
+    Livewire::test('pages::admin.applications.index')
+        ->assertSeeHtml("\$wire.delete({$application->id})")
+        ->call('delete', $application->id)
+        ->assertDispatched('notify')
+        ->assertDontSee('List Delete Applicant');
+
+    expect(Enquiry::find($enquiry->id))->toBeNull()
+        ->and(JobApplication::find($application->id))->toBeNull();
 });

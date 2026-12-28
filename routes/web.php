@@ -46,6 +46,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/applications', 'pages::admin.applications.index')->name('applications.index');
         Route::livewire('/applications/{application}', 'pages::admin.applications.show')->name('applications.show');
 
+        Route::livewire('/blogs', 'pages::admin.blogs.index')->name('blogs.index');
+        Route::livewire('/blogs/create', 'pages::admin.blogs.form')->name('blogs.create');
+        Route::livewire('/blogs/{blog}/edit', 'pages::admin.blogs.form')->name('blogs.edit');
+        Route::livewire('/blog-categories', 'pages::admin.blog-categories')->name('blog-categories.index');
+
         Route::livewire('/account', 'pages::admin.account')->name('account');
         Route::post('/logout', LogoutController::class)->name('logout');
     });

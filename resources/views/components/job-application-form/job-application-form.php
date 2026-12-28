@@ -98,7 +98,7 @@ new class extends Component
         ]);
 
         try {
-            Mail::to(config('site.email'))->send(new JobApplicationSubmitted($application));
+            Mail::to(config('site.notify.careers'))->send(new JobApplicationSubmitted($application));
         } catch (Throwable $e) {
             report($e);
         }

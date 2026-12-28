@@ -1,6 +1,7 @@
 @props([
     'title' => null,
     'description' => config('site.tagline'),
+    'image' => null,
 ])
 
 <!DOCTYPE html>
@@ -17,7 +18,7 @@
         <meta property="og:site_name" content="{{ config('site.name') }}">
         <meta property="og:title" content="{{ $title ?? config('site.name') }}">
         <meta property="og:description" content="{{ $description }}">
-        <meta property="og:image" content="{{ asset('images/slide-1.jpg') }}">
+        <meta property="og:image" content="{{ $image ?? asset('images/slide-1.jpg') }}">
 
         <link rel="icon" href="{{ asset('images/logo.webp') }}" type="image/webp">
         <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

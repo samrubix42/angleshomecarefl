@@ -1,6 +1,7 @@
 <?php
 
 use App\Mail\ContactFormSubmitted;
+use App\Models\Blog;
 use App\Models\Enquiry;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
@@ -23,9 +24,11 @@ test('every service page renders its items', function () {
     }
 });
 
-test('every blog post renders', function () {
-    foreach (config('site.blogs') as $slug => $blog) {
-        $this->get("/blogs/{$slug}")->assertOk()->assertSee('Conclusion');
+test('the old website posts are imported and render', function () {
+    expect(Blog::count())->toBe(3);
+
+    foreach (Blog::all() as $blog) {
+        $this->get("/blogs/{$blog->slug}")->assertOk()->assertSee('Conclusion');
     }
 });
 
@@ -42,6 +45,7 @@ test('old title-based blog urls redirect to the clean slug', function () {
 
 test('contact form saves the enquiry and sends an email', function () {
     Mail::fake();
+    config(['site.notify.contact' => ['office@example.com'], 'site.notify.careers' => ['hr@example.com']]);
 
     Livewire::test('contact-form')
         ->set('name', 'Jane Doe')
@@ -61,7 +65,7 @@ test('contact form saves the enquiry and sends an email', function () {
         ->read_at->toBeNull();
 
     Mail::assertSent(ContactFormSubmitted::class, function (ContactFormSubmitted $mail) {
-        return $mail->hasTo(config('site.email')) && $mail->data['name'] === 'Jane Doe';
+        return $mail->hasTo('office@example.com') && ! $mail->hasTo('hr@example.com') && $mail->data['name'] === 'Jane Doe';
     });
 });
 

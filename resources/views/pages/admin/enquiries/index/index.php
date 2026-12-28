@@ -77,6 +77,20 @@ new class extends Component
         }, 'enquiries-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
     }
 
+    public function delete(int $id): void
+    {
+        $enquiry = Enquiry::findOrFail($id);
+        $enquiry->delete();
+
+        // Step back if that was the last row on this page.
+        unset($this->enquiries, $this->counts);
+        if ($this->enquiries->isEmpty() && $this->getPage() > 1) {
+            $this->previousPage();
+        }
+
+        $this->dispatch('notify', message: "Enquiry from {$enquiry->name} deleted.");
+    }
+
     public function render(): View
     {
         return $this->view()->layout('layouts::admin')->title('Enquiries');

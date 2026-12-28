@@ -41,12 +41,12 @@
                         <th scope="col" class="hidden px-3 py-3 lg:table-cell">Working hours</th>
                         <th scope="col" class="px-3 py-3 text-center">Applications</th>
                         <th scope="col" class="px-3 py-3">Status</th>
-                        <th scope="col" class="py-3 pr-5 pl-3 text-right"><span class="sr-only">Actions</span></th>
+                        <th scope="col" class="sticky right-0 bg-white py-3 pr-5 pl-3 text-right"><span class="sr-only">Actions</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($this->jobs as $job)
-                        <tr wire:key="job-{{ $job->id }}" class="transition hover:bg-slate-50">
+                        <tr wire:key="job-{{ $job->id }}" class="group transition hover:bg-slate-50">
                             <td class="py-3 pr-3 pl-5">
                                 <a href="{{ route('admin.careers.edit', $job) }}" wire:navigate class="font-medium text-slate-900 hover:text-brand">{{ $job->title }}</a>
                                 <p class="text-xs text-slate-500">{{ $job->location ?: '—' }} · Posted {{ $job->created_at->format('M j, Y') }}</p>
@@ -65,7 +65,7 @@
                                     <span @class(['text-xs font-medium', 'text-emerald-700' => $job->is_active, 'text-slate-500' => ! $job->is_active])>{{ $job->is_active ? 'Active' : 'Inactive' }}</span>
                                 </button>
                             </td>
-                            <td class="py-3 pr-5 pl-3">
+                            <td class="sticky right-0 bg-white py-3 pr-5 pl-3 transition group-hover:bg-slate-50">
                                 <div class="flex items-center justify-end gap-1">
                                     @if ($job->is_active)
                                         <a href="{{ route('careers.show', $job->slug) }}" target="_blank" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="View on website" aria-label="View “{{ $job->title }}” on website">

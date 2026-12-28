@@ -72,6 +72,20 @@ new class extends Component
         return JobOpening::orderBy('title')->pluck('title', 'id');
     }
 
+    public function delete(int $id): void
+    {
+        $application = JobApplication::findOrFail($id);
+        $application->delete();
+
+        // Step back if that was the last row on this page.
+        unset($this->applications, $this->counts);
+        if ($this->applications->isEmpty() && $this->getPage() > 1) {
+            $this->previousPage();
+        }
+
+        $this->dispatch('notify', message: "Application from {$application->name} deleted.");
+    }
+
     public function render(): View
     {
         return $this->view()->layout('layouts::admin')->title('Applications');

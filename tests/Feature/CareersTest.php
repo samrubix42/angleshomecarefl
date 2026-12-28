@@ -60,6 +60,7 @@ test('inactive and unknown jobs return 404', function () {
 test('applying with a resume saves the application and emails the office', function () {
     Mail::fake();
     Storage::fake('local');
+    config(['site.notify.contact' => ['office@example.com'], 'site.notify.careers' => ['hr@example.com', 'owner@example.com']]);
     $job = JobOpening::factory()->create();
 
     Livewire::test('job-application-form', ['jobId' => $job->id])
@@ -79,7 +80,7 @@ test('applying with a resume saves the application and emails the office', funct
         ->resume_name->toBe('maria-cv.pdf');
 
     Storage::disk('local')->assertExists($application->resume_path);
-    Mail::assertSent(JobApplicationSubmitted::class, fn ($mail) => $mail->hasTo(config('site.email')));
+    Mail::assertSent(JobApplicationSubmitted::class, fn ($mail) => $mail->hasTo('hr@example.com') && $mail->hasTo('owner@example.com') && ! $mail->hasTo('office@example.com'));
 });
 
 test('email and resume are optional', function () {

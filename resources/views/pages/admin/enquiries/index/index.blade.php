@@ -42,7 +42,8 @@
                         <th scope="col" class="hidden px-3 py-3 md:table-cell">Phone</th>
                         <th scope="col" class="hidden px-3 py-3 lg:table-cell">Service</th>
                         <th scope="col" class="px-3 py-3">Status</th>
-                        <th scope="col" class="py-3 pr-5 pl-3 text-right">Received</th>
+                        <th scope="col" class="py-3 pl-3 pr-2 text-right">Received</th>
+                        <th scope="col" class="py-3 pr-4 pl-1"><span class="sr-only">Actions</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -62,15 +63,26 @@
                             <td class="hidden px-3 py-3 whitespace-nowrap text-slate-600 md:table-cell">{{ $enquiry->phone }}</td>
                             <td class="hidden max-w-56 truncate px-3 py-3 text-slate-600 lg:table-cell">{{ $enquiry->service_title }}</td>
                             <td class="px-3 py-3"><x-admin-status :status="$enquiry->status" /></td>
-                            <td class="py-3 pr-5 pl-3 text-right whitespace-nowrap text-slate-500">
+                            <td class="py-3 pr-2 pl-3 text-right whitespace-nowrap text-slate-500">
                                 <time datetime="{{ $enquiry->created_at->toIso8601String() }}" title="{{ $enquiry->created_at->format('M j, Y g:i A') }}">
                                     {{ $enquiry->created_at->isToday() ? $enquiry->created_at->format('g:i A') : $enquiry->created_at->format('M j, Y') }}
                                 </time>
                             </td>
+                            <td class="py-3 pr-4 pl-1 text-right">
+                                <button type="button" @click="$dispatch('confirm', {
+                                        title: 'Delete enquiry?',
+                                        message: @js("The enquiry from {$enquiry->name} will be permanently deleted. This cannot be undone."),
+                                        confirmText: 'Delete enquiry',
+                                        action: () => $wire.delete({{ $enquiry->id }}),
+                                    })"
+                                    class="relative z-10 rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete" aria-label="Delete {{ $enquiry->name }}">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                                </button>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-16 text-center">
+                            <td colspan="6" class="px-5 py-16 text-center">
                                 <p class="text-sm font-medium text-slate-900">No enquiries found</p>
                                 <p class="mt-1 text-sm text-slate-500">
                                     @if ($search !== '' || $status !== '')

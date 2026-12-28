@@ -43,7 +43,8 @@
                         <th scope="col" class="hidden px-3 py-3 lg:table-cell">Applied for</th>
                         <th scope="col" class="px-3 py-3">Resume</th>
                         <th scope="col" class="px-3 py-3">Status</th>
-                        <th scope="col" class="py-3 pr-5 pl-3 text-right">Applied</th>
+                        <th scope="col" class="py-3 pl-3 pr-2 text-right">Applied</th>
+                        <th scope="col" class="py-3 pr-4 pl-1"><span class="sr-only">Actions</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -73,15 +74,26 @@
                                 @endif
                             </td>
                             <td class="px-3 py-3"><x-admin-status :status="$application->status" :label="$application->statusLabel()" /></td>
-                            <td class="py-3 pr-5 pl-3 text-right whitespace-nowrap text-slate-500">
+                            <td class="py-3 pr-2 pl-3 text-right whitespace-nowrap text-slate-500">
                                 <time datetime="{{ $application->created_at->toIso8601String() }}" title="{{ $application->created_at->format('M j, Y g:i A') }}">
                                     {{ $application->created_at->isToday() ? $application->created_at->format('g:i A') : $application->created_at->format('M j, Y') }}
                                 </time>
                             </td>
+                            <td class="py-3 pr-4 pl-1 text-right">
+                                <button type="button" @click="$dispatch('confirm', {
+                                        title: 'Delete application?',
+                                        message: @js("{$application->name}’s application and resume will be permanently deleted. This cannot be undone."),
+                                        confirmText: 'Delete application',
+                                        action: () => $wire.delete({{ $application->id }}),
+                                    })"
+                                    class="relative z-10 rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete" aria-label="Delete {{ $application->name }}">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                                </button>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-16 text-center">
+                            <td colspan="7" class="px-5 py-16 text-center">
                                 <p class="text-sm font-medium text-slate-900">No applications found</p>
                                 <p class="mt-1 text-sm text-slate-500">
                                     @if ($search !== '' || $status !== '' || $job !== '')

@@ -70,7 +70,7 @@ new class extends Component
         Enquiry::create([...$data, 'ip_address' => request()->ip()]);
 
         try {
-            Mail::to(config('site.email'))->send(new ContactFormSubmitted($data));
+            Mail::to(config('site.notify.contact'))->send(new ContactFormSubmitted($data));
         } catch (Throwable $e) {
             report($e);
         }

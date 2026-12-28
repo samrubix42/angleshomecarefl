@@ -8,6 +8,8 @@
         ['label' => 'Enquiries', 'route' => 'admin.enquiries.index', 'active' => 'admin.enquiries.*', 'icon' => '<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>', 'badge' => $unread],
         ['label' => 'Careers', 'route' => 'admin.careers.index', 'active' => 'admin.careers.*', 'icon' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'],
         ['label' => 'Applications', 'route' => 'admin.applications.index', 'active' => 'admin.applications.*', 'icon' => '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', 'badge' => $unreadApplications],
+        ['label' => 'Blog', 'route' => 'admin.blogs.index', 'active' => 'admin.blogs.*', 'icon' => '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>'],
+        ['label' => 'Blog categories', 'route' => 'admin.blog-categories.index', 'active' => 'admin.blog-categories.*', 'icon' => '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
         ['label' => 'Account', 'route' => 'admin.account', 'active' => 'admin.account', 'icon' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
     ];
 @endphp
