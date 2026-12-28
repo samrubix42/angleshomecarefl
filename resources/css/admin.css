@@ -23,6 +23,11 @@
     }
 }
 
+/* Shared button base, applied by the .adm-btn-* variants below */
+@utility adm-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:ring-3 focus-visible:outline-none disabled:opacity-60;
+}
+
 @layer components {
     .adm-card {
         @apply rounded-xl border border-slate-200 bg-white shadow-xs;
@@ -42,10 +47,6 @@
 
     .adm-error {
         @apply mt-1.5 text-sm text-red-600;
-    }
-
-    .adm-btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:ring-3 focus-visible:outline-none disabled:opacity-60;
     }
 
     .adm-btn-primary {

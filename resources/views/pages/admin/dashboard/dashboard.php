@@ -2,6 +2,7 @@
 
 use App\Models\Enquiry;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -22,7 +23,7 @@ new class extends Component
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Collection<int, Enquiry>
+     * @return Illuminate\Database\Eloquent\Collection<int, Enquiry>
      */
     #[Computed]
     public function recent()
@@ -42,7 +43,7 @@ new class extends Component
     }
 
     /**
-     * @return \Illuminate\Support\Collection<string, int>
+     * @return Collection<string, int>
      */
     #[Computed]
     public function topServices()

@@ -5,8 +5,9 @@
         aria-roledescription="carousel" aria-label="Highlights" class="relative isolate h-[78vh] min-h-[480px] max-h-[760px] overflow-hidden">
         @foreach (config('site.slides') as $i => $slide)
             <div data-slide wire:key="slide-{{ $i }}" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.slides')) }}"
-                :class="isActive({{ $i }}) ? 'opacity-100 is-active' : 'opacity-0'" :aria-hidden="! isActive({{ $i }})" x-bind:inert="! isActive({{ $i }})"
-                @class(['absolute inset-0', 'opacity-100 is-active' => $i === 0, 'opacity-0' => $i !== 0]) @if ($i !== 0) aria-hidden="true" inert @endif>
+                :class="isActive({{ $i }}) && 'is-active'" :style="{ opacity: isActive({{ $i }}) ? 1 : 0 }"
+                :aria-hidden="! isActive({{ $i }})" x-bind:inert="! isActive({{ $i }})"
+                class="absolute inset-0" @if ($i !== 0) style="opacity: 0" aria-hidden="true" inert @endif>
                 <img src="{{ asset($slide['image']) }}" alt="" class="absolute inset-0 -z-20 size-full object-cover"
                     @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
                 <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/10"></div>
@@ -142,9 +143,9 @@
                     {{-- All slides share one grid cell, so the box is as tall as the longest review and never jumps. --}}
                     <div class="grid">
                         @foreach (config('site.testimonials') as $i => $review)
-                            <figure data-slide wire:key="review-{{ $i }}" :class="isActive({{ $i }}) ? 'opacity-100' : 'opacity-0'" :aria-hidden="! isActive({{ $i }})"
+                            <figure data-slide wire:key="review-{{ $i }}" :style="{ opacity: isActive({{ $i }}) ? 1 : 0 }" :aria-hidden="! isActive({{ $i }})"
                                 aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.testimonials')) }}"
-                                @class(['col-start-1 row-start-1 flex flex-col items-center justify-center text-center', 'opacity-100' => $i === 0, 'opacity-0' => $i !== 0])>
+                                class="col-start-1 row-start-1 flex flex-col items-center justify-center text-center" @if ($i !== 0) style="opacity: 0" aria-hidden="true" @endif>
                                 <blockquote class="text-[15px] leading-8 text-neutral-200 italic sm:text-base">{{ $review['text'] }}</blockquote>
                                 <div class="mt-6 flex gap-1 text-gold" role="img" aria-label="5 out of 5 stars">
                                     @for ($s = 0; $s < 5; $s++)

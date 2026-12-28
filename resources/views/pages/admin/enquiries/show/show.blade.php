@@ -25,7 +25,7 @@
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
-        <section class="adm-card p-6 lg:col-span-2">
+        <section class="adm-card self-start p-6 lg:col-span-2">
             <h2 class="text-xs font-medium tracking-wide text-slate-500 uppercase">Message</h2>
             <p class="mt-3 text-[15px] leading-7 whitespace-pre-line text-slate-800">{{ $enquiry->message }}</p>
         </section>

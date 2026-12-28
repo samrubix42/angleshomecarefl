@@ -1,6 +1,6 @@
 <div class="w-full max-w-sm">
     <div class="mb-8 flex flex-col items-center text-center">
-        <span class="grid h-16 place-items-center rounded-2xl bg-slate-900 px-5 shadow-sm">
+        <span class="grid h-16 place-items-center rounded-2xl bg-black px-5 shadow-sm">
             <img src="{{ asset('images/logo.webp') }}" alt="{{ config('site.name') }}" class="h-11 w-auto" width="82" height="44">
         </span>
         <h1 class="mt-6 text-xl font-semibold text-slate-900">Sign in to the admin panel</h1>

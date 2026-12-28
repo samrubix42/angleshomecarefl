@@ -2,6 +2,7 @@
 
 use App\Models\Enquiry;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
@@ -31,7 +32,7 @@ new class extends Component
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Builder<Enquiry>
+     * @return Builder<Enquiry>
      */
     protected function query()
     {
