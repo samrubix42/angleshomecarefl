@@ -50,9 +50,13 @@
 </div>
 
 {{-- Main navigation --}}
-<header data-header class="sticky top-0 z-50 border-b border-white/5 bg-black/95 backdrop-blur transition-shadow">
+<header x-data="{ menu: false, services: false, scrolled: window.scrollY > 10 }"
+    @scroll.window.throttle.50ms="scrolled = window.scrollY > 10"
+    x-effect="document.body.classList.toggle('overflow-hidden', menu)"
+    :class="scrolled && 'shadow-lg'"
+    class="sticky top-0 z-50 border-b border-white/5 bg-black/95 backdrop-blur transition-shadow">
     <div class="container-site flex items-center justify-between py-3">
-        <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ config('site.name') }} home">
+        <a href="{{ route('home') }}" wire:navigate class="shrink-0" aria-label="{{ config('site.name') }} home">
             <img src="{{ asset('images/logo.webp') }}" alt="{{ config('site.name') }}" class="h-14 w-auto sm:h-16" width="120" height="64">
         </a>
 
@@ -62,7 +66,7 @@
                 @foreach ($links as $link)
                     @if ($link['route'] === 'services.index')
                         <li class="group relative">
-                            <a href="{{ route($link['route']) }}"
+                            <a href="{{ route($link['route']) }}" wire:navigate
                                 @class(['inline-flex items-center gap-1 rounded-md px-4 py-2 text-[15px] font-semibold transition hover:text-gold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>
                                 {{ $link['label'] }}
                                 <svg class="size-3.5 transition group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -70,7 +74,7 @@
                             <ul class="invisible absolute top-full left-0 w-80 translate-y-2 rounded-lg border border-line bg-card p-2 opacity-0 shadow-2xl transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                                 @foreach (config('site.services') as $slug => $service)
                                     <li>
-                                        <a href="{{ route('services.show', $slug) }}"
+                                        <a href="{{ route('services.show', $slug) }}" wire:navigate
                                             @class(['block rounded-md px-4 py-2.5 text-sm transition hover:bg-white/5 hover:text-gold', 'text-gold' => request()->is('service/'.$slug), 'text-neutral-200' => ! request()->is('service/'.$slug)])>
                                             {{ $service['title'] }}
                                         </a>
@@ -80,7 +84,7 @@
                         </li>
                     @else
                         <li>
-                            <a href="{{ route($link['route']) }}" @if ($isActive($link['route'])) aria-current="page" @endif
+                            <a href="{{ route($link['route']) }}" wire:navigate @if ($isActive($link['route'])) aria-current="page" @endif
                                 @class(['rounded-md px-4 py-2 text-[15px] font-semibold transition hover:text-gold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>
                                 {{ $link['label'] }}
                             </a>
@@ -90,40 +94,45 @@
             </ul>
         </nav>
 
-        <a href="{{ route('contact') }}" class="btn-gold hidden !px-5 !py-2.5 xl:inline-flex">Get in Touch</a>
+        <a href="{{ route('contact') }}" @click.prevent="$dispatch('open-contact')" class="btn-gold hidden !px-5 !py-2.5 xl:inline-flex">Get in Touch</a>
 
         {{-- Mobile toggle --}}
-        <button type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"
+        <button type="button" @click="menu = ! menu" aria-controls="mobile-menu" :aria-expanded="menu" :aria-label="menu ? 'Close menu' : 'Open menu'"
+            aria-expanded="false" aria-label="Open menu"
             class="grid size-11 place-items-center rounded-md text-white ring-1 ring-white/15 lg:hidden">
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg x-show="! menu" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg x-show="menu" x-cloak class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
     </div>
 
     {{-- Mobile menu --}}
-    <nav id="mobile-menu" aria-label="Mobile" class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-line bg-black lg:hidden">
+    <nav id="mobile-menu" aria-label="Mobile" x-show="menu" x-cloak x-transition.opacity class="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-line bg-black lg:hidden">
         <ul class="container-site divide-y divide-line py-2">
             @foreach ($links as $link)
                 @if ($link['route'] === 'services.index')
                     <li>
                         <div class="flex items-center justify-between">
-                            <a href="{{ route($link['route']) }}" @class(['block py-3 font-semibold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>{{ $link['label'] }}</a>
-                            <button type="button" data-submenu-toggle aria-controls="mobile-services" aria-expanded="false" aria-label="Show services"
+                            <a href="{{ route($link['route']) }}" wire:navigate @class(['block py-3 font-semibold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>{{ $link['label'] }}</a>
+                            <button type="button" @click="services = ! services" aria-controls="mobile-services" :aria-expanded="services" aria-expanded="false" aria-label="Show services"
                                 class="grid size-10 place-items-center text-white">
-                                <svg class="size-4 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                                <svg :class="services && 'rotate-180'" class="size-4 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                         </div>
-                        <ul id="mobile-services" class="hidden pb-3 pl-4">
+                        <ul id="mobile-services" x-show="services" x-collapse x-cloak class="pb-3 pl-4">
                             @foreach (config('site.services') as $slug => $service)
-                                <li><a href="{{ route('services.show', $slug) }}" class="block py-2 text-sm text-neutral-300 hover:text-gold">{{ $service['title'] }}</a></li>
+                                <li><a href="{{ route('services.show', $slug) }}" wire:navigate class="block py-2 text-sm text-neutral-300 hover:text-gold">{{ $service['title'] }}</a></li>
                             @endforeach
                         </ul>
                     </li>
                 @else
                     <li>
-                        <a href="{{ route($link['route']) }}" @class(['block py-3 font-semibold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>{{ $link['label'] }}</a>
+                        <a href="{{ route($link['route']) }}" wire:navigate @class(['block py-3 font-semibold', 'text-gold' => $isActive($link['route']), 'text-white' => ! $isActive($link['route'])])>{{ $link['label'] }}</a>
                     </li>
                 @endif
             @endforeach
+            <li class="py-4">
+                <button type="button" @click="menu = false; $dispatch('open-contact')" class="btn-gold w-full">Get in Touch</button>
+            </li>
         </ul>
     </nav>
 </header>

@@ -111,6 +111,11 @@
     }
 }
 
+/* Hide Alpine-controlled elements until Alpine has started */
+[x-cloak] {
+    display: none !important;
+}
+
 /* Hero slider */
 [data-slide] {
     transition: opacity 1s ease;

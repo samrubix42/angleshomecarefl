@@ -1,0 +1,70 @@
+@import 'tailwindcss' source(none);
+
+@source '../views/pages/admin';
+@source '../views/layouts/admin.blade.php';
+@source '../views/layouts/admin-auth.blade.php';
+@source '../views/components/admin-status.blade.php';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    --color-brand: #a86f19;
+    --color-brand-500: #c29846;
+    --color-brand-50: #fbf6ec;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    body {
+        @apply bg-slate-50 font-sans text-slate-700 antialiased;
+    }
+}
+
+@layer components {
+    .adm-card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-xs;
+    }
+
+    .adm-label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+
+    .adm-input {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 focus:border-brand-500 focus:ring-3 focus:ring-brand-500/20 focus:outline-none;
+    }
+
+    .adm-input[aria-invalid='true'] {
+        @apply border-red-400 focus:border-red-500 focus:ring-red-500/20;
+    }
+
+    .adm-error {
+        @apply mt-1.5 text-sm text-red-600;
+    }
+
+    .adm-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:ring-3 focus-visible:outline-none disabled:opacity-60;
+    }
+
+    .adm-btn-primary {
+        @apply adm-btn bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-900/25;
+    }
+
+    .adm-btn-secondary {
+        @apply adm-btn border border-slate-300 bg-white text-slate-700 shadow-xs hover:bg-slate-50 focus-visible:ring-slate-400/25;
+    }
+
+    .adm-btn-danger {
+        @apply adm-btn border border-red-200 bg-white text-red-600 hover:bg-red-50 focus-visible:ring-red-500/25;
+    }
+
+    .adm-nav-link {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white;
+    }
+
+    .adm-nav-link[aria-current='page'] {
+        @apply bg-white/10 text-white;
+    }
+}

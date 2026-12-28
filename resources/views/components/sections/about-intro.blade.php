@@ -39,12 +39,12 @@
 
             <div class="mt-8 flex flex-wrap gap-4">
                 @if ($full)
-                    <a href="{{ route('contact') }}" class="btn-gold">Get in Touch</a>
+                    <a href="{{ route('contact') }}" @click.prevent="$dispatch('open-contact')" class="btn-gold">Get in Touch</a>
                     <a href="tel:{{ config('site.phone_href') }}" class="inline-flex items-center gap-2 rounded-[10px] px-6 py-3 text-sm font-semibold text-white ring-1 ring-gold/60 transition hover:bg-gold hover:text-black">
                         Call {{ config('site.phone') }}
                     </a>
                 @else
-                    <a href="{{ route('about') }}" class="btn-gold">Read More</a>
+                    <a wire:navigate href="{{ route('about') }}" class="btn-gold">Read More</a>
                 @endif
             </div>
         </div>

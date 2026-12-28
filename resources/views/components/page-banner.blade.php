@@ -12,10 +12,10 @@
         <h1 class="max-w-3xl text-3xl leading-tight sm:text-5xl">{{ $title }}</h1>
         <nav aria-label="Breadcrumb" class="mt-5">
             <ol class="flex flex-wrap items-center gap-2 text-sm">
-                <li><a href="{{ route('home') }}" class="text-gold hover:underline">Home</a></li>
+                <li><a wire:navigate href="{{ route('home') }}" class="text-gold hover:underline">Home</a></li>
                 @foreach ($crumbs as $label => $url)
                     <li aria-hidden="true" class="text-neutral-500">/</li>
-                    <li><a href="{{ $url }}" class="text-gold hover:underline">{{ $label }}</a></li>
+                    <li><a wire:navigate href="{{ $url }}" class="text-gold hover:underline">{{ $label }}</a></li>
                 @endforeach
                 <li aria-hidden="true" class="text-neutral-500">/</li>
                 <li aria-current="page" class="text-white">{{ $title }}</li>

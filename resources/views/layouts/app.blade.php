@@ -20,9 +20,10 @@
         <meta property="og:image" content="{{ asset('images/slide-1.jpg') }}">
 
         <link rel="icon" href="{{ asset('images/logo.webp') }}" type="image/webp">
-        <link rel="apple-touch-icon" href="{{ asset('images/logo.webp') }}">
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
         @fonts
+        @livewireStyles
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen">
@@ -36,9 +37,15 @@
 
         <x-site.footer />
 
-        <button type="button" data-to-top aria-label="Back to top"
-            class="pointer-events-none fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-panel text-white opacity-0 ring-1 ring-gold/50 transition hover:bg-gold hover:text-black">
+        <x-contact-modal />
+
+        <button type="button" aria-label="Back to top"
+            x-data="{ show: false }" x-show="show" x-cloak x-transition.opacity
+            @scroll.window.throttle.100ms="show = window.scrollY > 600" @click="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-panel text-white ring-1 ring-gold/50 transition hover:bg-gold hover:text-black">
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
         </button>
+
+        @livewireScriptConfig
     </body>
 </html>

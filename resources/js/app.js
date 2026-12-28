@@ -1,129 +1,98 @@
-// Mobile navigation toggle
-document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
-    const menu = document.getElementById(button.getAttribute('aria-controls'));
+import { Livewire, Alpine } from '../../vendor/livewire/livewire/dist/livewire.esm';
 
-    button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', String(open));
-        menu.classList.toggle('hidden', !open);
-        document.body.classList.toggle('overflow-hidden', open);
-    });
-});
+/*
+ * All interactivity uses the Alpine instance bundled with Livewire 4.
+ * Components are registered here, before Livewire.start(), so they also work after wire:navigate.
+ */
 
-// Mobile "Services" submenu
-document.querySelectorAll('[data-submenu-toggle]').forEach((button) => {
-    const submenu = document.getElementById(button.getAttribute('aria-controls'));
+// Fading slider (hero + testimonials): x-data="slider(6000)"
+Alpine.data('slider', (interval = 6000) => ({
+    current: 0,
+    count: 0,
+    paused: false,
+    timer: null,
 
-    button.addEventListener('click', () => {
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', String(open));
-        submenu.classList.toggle('hidden', !open);
-        button.querySelector('svg')?.classList.toggle('rotate-180', open);
-    });
-});
+    init() {
+        this.count = this.$el.querySelectorAll('[data-slide]').length;
+        this.start();
+    },
 
-// Header shadow once the page is scrolled
-const header = document.querySelector('[data-header]');
+    destroy() {
+        clearInterval(this.timer);
+    },
 
-if (header) {
-    const onScroll = () => header.classList.toggle('shadow-lg', window.scrollY > 10);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-}
-
-// Hero slider (fade)
-document.querySelectorAll('[data-slider]').forEach((slider) => {
-    const slides = [...slider.querySelectorAll('[data-slide]')];
-    const dots = [...slider.querySelectorAll('[data-slide-dot]')];
-    const interval = Number(slider.dataset.interval) || 6000;
-    let current = 0;
-    let timer;
-    let paused = false;
-
-    const show = (index) => {
-        current = (index + slides.length) % slides.length;
-
-        slides.forEach((slide, i) => {
-            const active = i === current;
-            slide.classList.toggle('opacity-100', active);
-            slide.classList.toggle('opacity-0', !active);
-            slide.classList.toggle('is-active', active);
-            slide.setAttribute('aria-hidden', String(!active));
-            slide.inert = !active;
-        });
-
-        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
-    };
-
-    const start = () => {
-        clearInterval(timer);
-        timer = setInterval(() => {
-            if (!paused && !document.hidden) show(current + 1);
+    start() {
+        clearInterval(this.timer);
+        this.timer = setInterval(() => {
+            if (!this.paused && !document.hidden) this.go(this.current + 1, false);
         }, interval);
-    };
+    },
 
-    // Pause while the visitor is reading or using the controls.
-    slider.addEventListener('mouseenter', () => { paused = true; });
-    slider.addEventListener('mouseleave', () => { paused = false; });
-    slider.addEventListener('focusin', () => { paused = true; });
-    slider.addEventListener('focusout', () => { paused = false; });
+    go(index, restart = true) {
+        this.current = (index + this.count) % this.count;
+        if (restart) this.start();
+    },
 
-    slider.querySelector('[data-slide-prev]')?.addEventListener('click', () => { show(current - 1); start(); });
-    slider.querySelector('[data-slide-next]')?.addEventListener('click', () => { show(current + 1); start(); });
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+    isActive(index) {
+        return this.current === index;
+    },
+}));
 
-    show(0);
-    start();
-});
+// Horizontal card carousel with autoplay and looping: x-data="carousel(3500)"
+Alpine.data('carousel', (interval = 3500) => ({
+    paused: false,
+    timer: null,
 
-// Horizontal card carousels (services): autoplay, loop, arrows
-document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-    const track = carousel.querySelector('[data-carousel-track]');
-    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = () => (track.querySelector(':scope > *')?.getBoundingClientRect().width ?? track.clientWidth) + gap();
-    const atStart = () => track.scrollLeft <= 5;
-    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
-    let paused = false;
+    init() {
+        this.timer = setInterval(() => {
+            if (!this.paused && !document.hidden) this.next();
+        }, interval);
+    },
 
-    const next = () => {
-        if (atEnd()) {
-            track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-            track.scrollBy({ left: step(), behavior: 'smooth' });
-        }
-    };
+    destroy() {
+        clearInterval(this.timer);
+    },
 
-    const prev = () => {
-        if (atStart()) {
-            track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-        } else {
-            track.scrollBy({ left: -step(), behavior: 'smooth' });
-        }
-    };
+    step() {
+        const track = this.$refs.track;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return (track.firstElementChild?.getBoundingClientRect().width ?? track.clientWidth) + gap;
+    },
 
-    carousel.querySelector('[data-carousel-next]')?.addEventListener('click', next);
-    carousel.querySelector('[data-carousel-prev]')?.addEventListener('click', prev);
+    next() {
+        const track = this.$refs.track;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+        atEnd ? track.scrollTo({ left: 0, behavior: 'smooth' }) : track.scrollBy({ left: this.step(), behavior: 'smooth' });
+    },
 
-    carousel.addEventListener('mouseenter', () => { paused = true; });
-    carousel.addEventListener('mouseleave', () => { paused = false; });
-    carousel.addEventListener('focusin', () => { paused = true; });
-    carousel.addEventListener('focusout', () => { paused = false; });
-    track.addEventListener('touchstart', () => { paused = true; }, { passive: true });
-    track.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 4000); }, { passive: true });
+    prev() {
+        const track = this.$refs.track;
+        track.scrollLeft <= 5
+            ? track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' })
+            : track.scrollBy({ left: -this.step(), behavior: 'smooth' });
+    },
 
-    setInterval(() => {
-        if (!paused && !document.hidden) next();
-    }, Number(carousel.dataset.interval) || 3500);
-});
+    touchEnd() {
+        setTimeout(() => { this.paused = false; }, 4000);
+    },
+}));
 
-// Back-to-top button
-const toTop = document.querySelector('[data-to-top]');
+// Contact modal (native <dialog>, so focus trapping and Esc come for free).
+// Open it from anywhere with: $dispatch('open-contact')
+Alpine.data('contactModal', () => ({
+    open() {
+        this.$el.showModal();
+        document.body.classList.add('overflow-hidden');
+        this.$nextTick(() => this.$el.querySelector('input')?.focus());
+    },
 
-if (toTop) {
-    window.addEventListener('scroll', () => {
-        toTop.classList.toggle('opacity-0', window.scrollY < 600);
-        toTop.classList.toggle('pointer-events-none', window.scrollY < 600);
-    }, { passive: true });
+    close() {
+        this.$el.close();
+    },
 
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
+    closed() {
+        document.body.classList.remove('overflow-hidden');
+    },
+}));
+
+Livewire.start();
