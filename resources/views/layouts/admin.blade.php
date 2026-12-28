@@ -2,9 +2,12 @@
 
 @php
     $unread = \App\Models\Enquiry::whereNull('read_at')->count();
+    $unreadApplications = \App\Models\JobApplication::whereNull('read_at')->count();
     $nav = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>'],
         ['label' => 'Enquiries', 'route' => 'admin.enquiries.index', 'active' => 'admin.enquiries.*', 'icon' => '<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>', 'badge' => $unread],
+        ['label' => 'Careers', 'route' => 'admin.careers.index', 'active' => 'admin.careers.*', 'icon' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'],
+        ['label' => 'Applications', 'route' => 'admin.applications.index', 'active' => 'admin.applications.*', 'icon' => '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', 'badge' => $unreadApplications],
         ['label' => 'Account', 'route' => 'admin.account', 'active' => 'admin.account', 'icon' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'],
     ];
 @endphp
@@ -86,8 +89,16 @@
         </div>
 
         {{-- Toasts: $this->dispatch('notify', message: '...') --}}
-        <div x-data="{ toasts: [] }"
-            @notify.window="const id = Date.now(); toasts.push({ id, message: $event.detail.message }); setTimeout(() => toasts = toasts.filter(t => t.id !== id), 3500)"
+        <div x-data="{
+                toasts: [],
+                add(message) {
+                    const id = Date.now() + Math.random();
+                    this.toasts.push({ id, message });
+                    setTimeout(() => this.toasts = this.toasts.filter(t => t.id !== id), 3500);
+                },
+            }"
+            x-init="@if (session('notify')) add(@js(session('notify'))) @endif"
+            @notify.window="add($event.detail.message)"
             class="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col items-end gap-2" aria-live="polite">
             <template x-for="toast in toasts" :key="toast.id">
                 <div x-transition class="pointer-events-auto flex items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-sm text-white shadow-lg">

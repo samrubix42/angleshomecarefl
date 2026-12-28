@@ -18,6 +18,9 @@ Route::livewire('/service/{slug}', 'pages::services.show')->name('services.show'
 Route::livewire('/blogs', 'pages::blogs.index')->name('blogs.index');
 Route::livewire('/blogs/{slug}', 'pages::blogs.show')->name('blogs.show');
 
+Route::livewire('/careers', 'pages::careers.index')->name('careers.index');
+Route::livewire('/careers/{slug}', 'pages::careers.show')->name('careers.show');
+
 Route::livewire('/contact-us', 'pages::contact')->name('contact');
 
 /*
@@ -35,6 +38,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/', 'pages::admin.dashboard')->name('dashboard');
         Route::livewire('/enquiries', 'pages::admin.enquiries.index')->name('enquiries.index');
         Route::livewire('/enquiries/{enquiry}', 'pages::admin.enquiries.show')->name('enquiries.show');
+
+        Route::livewire('/careers', 'pages::admin.careers.index')->name('careers.index');
+        Route::livewire('/careers/create', 'pages::admin.careers.form')->name('careers.create');
+        Route::livewire('/careers/{job}/edit', 'pages::admin.careers.form')->name('careers.edit');
+
+        Route::livewire('/applications', 'pages::admin.applications.index')->name('applications.index');
+        Route::livewire('/applications/{application}', 'pages::admin.applications.show')->name('applications.show');
+
         Route::livewire('/account', 'pages::admin.account')->name('account');
         Route::post('/logout', LogoutController::class)->name('logout');
     });

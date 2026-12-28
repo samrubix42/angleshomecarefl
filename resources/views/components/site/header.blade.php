@@ -4,12 +4,14 @@
         ['label' => 'About Us', 'route' => 'about'],
         ['label' => 'Services', 'route' => 'services.index'],
         ['label' => 'Blogs', 'route' => 'blogs.index'],
+        ['label' => 'Careers', 'route' => 'careers.index'],
         ['label' => 'Contact', 'route' => 'contact'],
     ];
 
     $isActive = fn (string $route): bool => match ($route) {
         'services.index' => request()->routeIs('services.*'),
         'blogs.index' => request()->routeIs('blogs.*'),
+        'careers.index' => request()->routeIs('careers.*'),
         default => request()->routeIs($route),
     };
 @endphp

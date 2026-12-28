@@ -26,6 +26,7 @@
                 <li><a wire:navigate href="{{ route('about') }}" class="hover:text-gold">About Us</a></li>
                 <li><a wire:navigate href="{{ route('services.index') }}" class="hover:text-gold">Services</a></li>
                 <li><a wire:navigate href="{{ route('blogs.index') }}" class="hover:text-gold">Blogs</a></li>
+                <li><a wire:navigate href="{{ route('careers.index') }}" class="hover:text-gold">Careers</a></li>
                 <li><a wire:navigate href="{{ route('contact') }}" class="hover:text-gold">Contact Us</a></li>
             </ul>
         </div>

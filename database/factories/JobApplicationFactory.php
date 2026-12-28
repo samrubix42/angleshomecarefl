@@ -15,7 +15,7 @@ class JobApplicationFactory extends Factory
     {
         return [
             'job_opening_id' => JobOpening::factory(),
-            'job_title' => fn (array $attributes) => JobOpening::find($attributes['job_opening_id'])?->title ?? 'Caregiver',
+            'job_title' => fn (array $attributes) => JobOpening::whereKey($attributes['job_opening_id'])->value('title') ?? 'Caregiver',
             'name' => fake()->name(),
             'phone' => fake()->numerify('(352) 555-####'),
             'email' => fake()->optional(0.8)->safeEmail(),
