@@ -51,6 +51,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::livewire('/blogs/{blog}/edit', 'pages::admin.blogs.form')->name('blogs.edit');
         Route::livewire('/blog-categories', 'pages::admin.blog-categories')->name('blog-categories.index');
 
+        Route::livewire('/settings', 'pages::admin.settings')->name('settings');
         Route::livewire('/account', 'pages::admin.account')->name('account');
         Route::post('/logout', LogoutController::class)->name('logout');
     });
