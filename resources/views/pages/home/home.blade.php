@@ -132,40 +132,55 @@
     {{-- Testimonials --}}
     <section class="section bg-panel">
         <div class="container-site">
-            <div x-data="slider(7000)" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false" aria-roledescription="carousel" aria-label="Client testimonials"
+            <div x-data="testimonials(7000)" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false"
+                aria-roledescription="carousel" aria-label="Client testimonials"
                 class="rounded-xl bg-ink px-6 py-12 sm:px-16 sm:py-16">
                 <h2 class="text-center text-3xl sm:text-4xl">Client’s Testimonials</h2>
                 <span class="mx-auto mt-5 block h-1 w-16 rounded-full bg-gold-gradient"></span>
 
-                <div class="relative mx-auto mt-10 max-w-4xl">
-                    <svg class="absolute -top-2 -left-1 size-10 text-white/15 sm:-left-10 sm:size-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7.2 4 10 4 14v4h6v-6H7c0-2.3 1.3-4 3.5-5zm10 0C16.5 7.2 14 10 14 14v4h6v-6h-3c0-2.3 1.3-4 3.5-5z"/></svg>
-
-                    {{-- All slides share one grid cell, so the box is as tall as the longest review and never jumps. --}}
-                    <div class="grid">
-                        @foreach (config('site.testimonials') as $i => $review)
-                            <figure data-slide wire:key="review-{{ $i }}" :style="{ opacity: isActive({{ $i }}) ? 1 : 0 }" :aria-hidden="! isActive({{ $i }})"
-                                aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.testimonials')) }}"
-                                class="col-start-1 row-start-1 flex flex-col items-center justify-center text-center" @if ($i !== 0) style="opacity: 0" aria-hidden="true" @endif>
-                                <blockquote class="text-[15px] leading-8 text-neutral-200 italic sm:text-base">{{ $review['text'] }}</blockquote>
-                                <div class="mt-6 flex gap-1 text-gold" role="img" aria-label="5 out of 5 stars">
-                                    @for ($s = 0; $s < 5; $s++)
-                                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
-                                    @endfor
-                                </div>
-                                <figcaption class="mt-5">
-                                    <span class="block text-lg font-bold text-white">{{ $review['name'] }}</span>
-                                    <span class="mt-1 block text-sm text-neutral-400">Client</span>
-                                </figcaption>
-                            </figure>
-                        @endforeach
+                <div class="relative mx-auto mt-10 max-w-3xl">
+                    <div class="overflow-hidden transition-[height] duration-500 ease-out" :style="{ height }"
+                        @touchstart.passive="touchStart($event)" @touchend.passive="touchEnd($event)">
+                        <div x-ref="track" class="flex items-start transition-transform duration-700 ease-out" :style="{ transform: `translateX(-${current * 100}%)` }">
+                            @foreach (config('site.testimonials') as $i => $review)
+                                <figure wire:key="review-{{ $i }}" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.testimonials')) }}"
+                                    :aria-hidden="! isActive({{ $i }})" x-bind:inert="! isActive({{ $i }})" @if ($i !== 0) aria-hidden="true" inert @endif
+                                    class="w-full shrink-0 px-1 text-center sm:px-4">
+                                    <svg class="mx-auto size-10 text-gold/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 6C6.5 7.2 4 10 4 14v4h6v-6H7c0-2.3 1.3-4 3.5-5zm10 0C16.5 7.2 14 10 14 14v4h6v-6h-3c0-2.3 1.3-4 3.5-5z"/></svg>
+                                    <blockquote class="mt-5 text-[15px] leading-8 text-neutral-200 italic sm:text-base">{{ $review['text'] }}</blockquote>
+                                    <div class="mt-6 flex justify-center gap-1 text-gold" role="img" aria-label="5 out of 5 stars">
+                                        @for ($s = 0; $s < 5; $s++)
+                                            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>
+                                        @endfor
+                                    </div>
+                                    <figcaption class="mt-4">
+                                        <span class="block text-lg font-bold text-white">{{ $review['name'] }}</span>
+                                        <span class="mt-0.5 block text-sm text-neutral-400">Client</span>
+                                    </figcaption>
+                                </figure>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
-                <div class="mt-10 flex justify-center gap-3">
-                    @foreach (config('site.testimonials') as $i => $review)
-                        <button type="button" wire:key="review-dot-{{ $i }}" @click="go({{ $i }})" :aria-current="isActive({{ $i }})" aria-label="Show testimonial {{ $i + 1 }}"
-                            class="h-2.5 w-2.5 rounded-full bg-white/30 transition-all aria-[current=true]:w-8 aria-[current=true]:bg-gold"></button>
-                    @endforeach
+                <div class="mt-10 flex items-center justify-center gap-5">
+                    <button type="button" @click="go(current - 1)" aria-label="Previous testimonial"
+                        class="grid size-10 place-items-center rounded-full bg-panel text-white ring-1 ring-line transition hover:bg-gold hover:text-black">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+
+                    <div class="flex gap-3">
+                        @foreach (config('site.testimonials') as $i => $review)
+                            <button type="button" wire:key="review-dot-{{ $i }}" @click="go({{ $i }})" :aria-current="isActive({{ $i }})" @if ($i === 0) aria-current="true" @endif
+                                aria-label="Show testimonial {{ $i + 1 }}"
+                                class="h-2.5 w-2.5 rounded-full bg-white/30 transition-all aria-[current=true]:w-8 aria-[current=true]:bg-gold"></button>
+                        @endforeach
+                    </div>
+
+                    <button type="button" @click="go(current + 1)" aria-label="Next testimonial"
+                        class="grid size-10 place-items-center rounded-full bg-panel text-white ring-1 ring-line transition hover:bg-gold hover:text-black">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
