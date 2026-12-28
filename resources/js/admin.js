@@ -78,4 +78,35 @@ Alpine.data('richEditor', (property, baseUrl) => ({
     },
 }));
 
+// Confirmation modal (one instance in the admin layout). Open it from any button with:
+// @click="$dispatch('confirm', { title: '…', message: '…', confirmText: 'Delete', action: () => $wire.delete() })"
+Alpine.data('confirmDialog', () => ({
+    title: '',
+    message: '',
+    confirmText: 'Delete',
+    action: null,
+    busy: false,
+
+    ask({ title = 'Are you sure?', message = '', confirmText = 'Delete', action = null } = {}) {
+        Object.assign(this, { title, message, confirmText, action, busy: false });
+        this.$refs.dialog.showModal();
+        this.$nextTick(() => this.$refs.cancel.focus());
+    },
+
+    cancel() {
+        if (!this.busy) this.$refs.dialog.close();
+    },
+
+    async confirm() {
+        this.busy = true;
+
+        try {
+            await this.action?.();
+        } finally {
+            this.busy = false;
+            this.$refs.dialog.close();
+        }
+    },
+}));
+
 Livewire.start();

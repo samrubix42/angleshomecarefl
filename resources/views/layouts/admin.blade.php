@@ -88,6 +88,29 @@
             </main>
         </div>
 
+        {{-- Confirm modal: $dispatch('confirm', { title, message, confirmText, action }) --}}
+        <div x-data="confirmDialog" @confirm.window="ask($event.detail)">
+            <dialog x-ref="dialog" @cancel.prevent="cancel()" @click.self="cancel()" aria-labelledby="confirm-title" aria-describedby="confirm-message"
+                class="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-0 shadow-xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-[2px]">
+                <div class="flex gap-4 p-6">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-red-50 text-red-600">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                    </span>
+                    <div class="min-w-0 pt-1">
+                        <h2 id="confirm-title" class="text-base font-semibold text-slate-900" x-text="title"></h2>
+                        <p id="confirm-message" class="mt-1.5 text-sm leading-6 text-slate-500" x-text="message"></p>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 rounded-b-xl border-t border-slate-100 bg-slate-50 px-6 py-3">
+                    <button type="button" x-ref="cancel" @click="cancel()" :disabled="busy" class="adm-btn-secondary">Cancel</button>
+                    <button type="button" @click="confirm()" :disabled="busy" class="adm-btn bg-red-600 text-white shadow-xs hover:bg-red-500 focus-visible:ring-red-500/30">
+                        <svg x-show="busy" x-cloak class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-30"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                        <span x-text="confirmText"></span>
+                    </button>
+                </div>
+            </dialog>
+        </div>
+
         {{-- Toasts: $this->dispatch('notify', message: '...') --}}
         <div x-data="{
                 toasts: [],

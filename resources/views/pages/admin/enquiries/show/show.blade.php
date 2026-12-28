@@ -60,7 +60,12 @@
 
                 <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
                     <button type="button" wire:click="markUnread" class="adm-btn-secondary">Mark as unread</button>
-                    <button type="button" wire:click="delete" wire:confirm="Delete this enquiry permanently? This cannot be undone." class="adm-btn-danger">Delete</button>
+                    <button type="button" @click="$dispatch('confirm', {
+                        title: 'Delete enquiry?',
+                        message: @js("The enquiry from {$enquiry->name} will be permanently deleted. This cannot be undone."),
+                        confirmText: 'Delete enquiry',
+                        action: () => $wire.delete(),
+                    })" class="adm-btn-danger">Delete</button>
                 </div>
             </section>
         </div>

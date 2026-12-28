@@ -154,3 +154,14 @@ test('admin:create command creates an admin', function () {
     expect($user->is_admin)->toBeTrue()
         ->and(Hash::check('secret-password-1', $user->password))->toBeTrue();
 });
+
+test('delete buttons open the confirm modal instead of deleting straight away', function () {
+    $enquiry = Enquiry::factory()->create(['name' => "Jo O'Brien"]);
+
+    $this->actingAs(admin())
+        ->get("/admin/enquiries/{$enquiry->id}")
+        ->assertOk()
+        ->assertSee('aria-labelledby="confirm-title"', false)
+        ->assertSee("\$dispatch('confirm'", false)
+        ->assertDontSee('wire:confirm', false);
+});

@@ -92,7 +92,12 @@
 
             <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
                 <button type="button" wire:click="markUnread" class="adm-btn-secondary">Mark as unread</button>
-                <button type="button" wire:click="delete" wire:confirm="Delete this application and its resume permanently? This cannot be undone." class="adm-btn-danger">Delete</button>
+                <button type="button" @click="$dispatch('confirm', {
+                        title: 'Delete application?',
+                        message: @js("{$application->name}'s application and resume will be permanently deleted. This cannot be undone."),
+                        confirmText: 'Delete application',
+                        action: () => $wire.delete(),
+                    })" class="adm-btn-danger">Delete</button>
             </div>
         </section>
     </div>

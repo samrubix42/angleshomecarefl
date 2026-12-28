@@ -39,6 +39,8 @@ new class extends Component
     {
         $this->enquiry->delete();
 
+        session()->flash('notify', 'Enquiry deleted.');
+
         $this->redirectRoute('admin.enquiries.index', navigate: true);
     }
 

@@ -75,7 +75,12 @@
                                     <a href="{{ route('admin.careers.edit', $job) }}" wire:navigate class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="Edit" aria-label="Edit “{{ $job->title }}”">
                                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>
                                     </a>
-                                    <button type="button" wire:click="delete({{ $job->id }})" wire:confirm="Delete “{{ $job->title }}”? Its applications are kept but will no longer be linked to this job."
+                                    <button type="button" @click="$dispatch('confirm', {
+                                            title: 'Delete job?',
+                                            message: @js("“{$job->title}” will be removed from the website. Its {$job->applications_count} application(s) are kept but will no longer be linked to this job."),
+                                            confirmText: 'Delete job',
+                                            action: () => $wire.delete({{ $job->id }}),
+                                        })"
                                         class="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600" title="Delete" aria-label="Delete “{{ $job->title }}”">
                                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
                                     </button>
