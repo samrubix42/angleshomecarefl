@@ -12,7 +12,7 @@
 
     <div class="adm-card mt-6">
         <div class="flex flex-col gap-3 border-b border-slate-200 p-4 md:flex-row md:items-center md:justify-between">
-            <nav class="flex gap-1" aria-label="Filter jobs">
+            <nav class="flex flex-wrap gap-1" aria-label="Filter jobs">
                 @foreach (['' => 'All', 'active' => 'Active', 'inactive' => 'Inactive'] as $key => $label)
                     <button type="button" wire:key="filter-{{ $key ?: 'all' }}" wire:click="setFilter('{{ $key }}')"
                         @class([

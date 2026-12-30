@@ -18,7 +18,7 @@
             <button type="button" wire:click="sendAnother" class="mt-5 text-sm font-semibold text-gold hover:underline">Send another message</button>
         </div>
     @else
-        <form wire:submit="submit" novalidate class="grid gap-5 sm:grid-cols-2">
+        <form wire:submit="submit" novalidate class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             @error('form')
                 <div role="alert" class="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-200 sm:col-span-2">{{ $message }}</div>
             @enderror

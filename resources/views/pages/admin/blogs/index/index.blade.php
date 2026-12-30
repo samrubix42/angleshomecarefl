@@ -14,8 +14,8 @@
     </div>
 
     <div class="adm-card mt-6">
-        <div class="flex flex-col gap-3 border-b border-slate-200 p-4 md:flex-row md:items-center md:justify-between">
-            <nav class="flex gap-1" aria-label="Filter posts">
+        <div class="flex flex-col gap-3 border-b border-slate-200 p-4 xl:flex-row xl:items-center xl:justify-between">
+            <nav class="flex flex-wrap gap-1" aria-label="Filter posts">
                 @foreach (['' => 'All', 'active' => 'Active', 'inactive' => 'Inactive'] as $key => $label)
                     <button type="button" wire:key="filter-{{ $key ?: 'all' }}" wire:click="setFilter('{{ $key }}')"
                         @class([
@@ -37,7 +37,7 @@
                 @endforeach
                 <option value="none">No category</option>
             </select>
-            <div class="relative md:w-72">
+            <div class="relative sm:flex-1 xl:w-72 xl:flex-none">
                 <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <input type="search" wire:model.live.debounce.300ms="search" placeholder="Search title or URL…" aria-label="Search posts" class="adm-input pl-9">
             </div>

@@ -2,7 +2,7 @@
 
     {{-- Hero slider --}}
     <section x-data="slider(6000)" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false"
-        aria-roledescription="carousel" aria-label="Highlights" class="relative isolate h-[78vh] min-h-[480px] max-h-[760px] overflow-hidden">
+        aria-roledescription="carousel" aria-label="Highlights" class="relative isolate h-[78svh] min-h-[480px] max-h-[760px] overflow-hidden">
         @foreach (config('site.slides') as $i => $slide)
             <div data-slide wire:key="slide-{{ $i }}" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count(config('site.slides')) }}"
                 :class="isActive({{ $i }}) && 'is-active'" :style="{ opacity: isActive({{ $i }}) ? 1 : 0 }"

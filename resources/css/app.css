@@ -122,8 +122,22 @@
         @apply my-6 border-l-2 border-gold pl-5 italic;
     }
 
+    /* Admin-authored content: keep wide tables, embeds and long URLs inside the column on phones. */
+    .prose-site {
+        overflow-wrap: anywhere;
+    }
+
     .prose-site table {
-        @apply mb-6 w-full border-collapse text-left text-sm;
+        @apply mb-6 block w-full max-w-full border-collapse overflow-x-auto text-left text-sm;
+        overflow-wrap: normal;
+    }
+
+    .prose-site :is(iframe, video, embed, object) {
+        @apply max-w-full;
+    }
+
+    .prose-site img {
+        @apply h-auto max-w-full rounded-lg;
     }
 
     .prose-site th,

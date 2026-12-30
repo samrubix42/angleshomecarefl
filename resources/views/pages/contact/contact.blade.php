@@ -2,7 +2,7 @@
     <x-page-banner title="Contact Us" />
 
     <section class="section">
-        <div class="container-site grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div class="container-site grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_0.8fr]">
             <div class="rounded-xl border border-line bg-panel p-6 sm:p-10">
                 <p class="mb-3 text-sm font-bold tracking-[0.2em] text-gold uppercase">Get in touch with us</p>
                 <h2 class="text-3xl sm:text-4xl">Connect with us</h2>

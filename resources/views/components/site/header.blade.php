@@ -108,7 +108,7 @@
     </div>
 
     {{-- Mobile menu --}}
-    <nav id="mobile-menu" aria-label="Mobile" x-show="menu" x-cloak x-transition.opacity class="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-line bg-black lg:hidden">
+    <nav id="mobile-menu" aria-label="Mobile" x-show="menu" x-cloak x-transition.opacity class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-line bg-black lg:hidden">
         <ul class="container-site divide-y divide-line py-2">
             @foreach ($links as $link)
                 @if ($link['route'] === 'services.index')
