@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home3/mobiyuln/angelshomecarefl.com/
+    - /bin/cp -R * $DEPLOYPATH 
+
+
+    
