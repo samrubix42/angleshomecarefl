@@ -1,0 +1,94 @@
+{
+  "_fonts-qYRrbwq0.css": {
+    "file": "assets/fonts-qYRrbwq0.css",
+    "src": "_fonts-qYRrbwq0.css"
+  },
+  "_livewire.esm-CnGXOhCu.js": {
+    "file": "assets/livewire.esm-CnGXOhCu.js",
+    "name": "livewire.esm"
+  },
+  "_raleway-300-normal-B0PjX2GJ.woff2": {
+    "file": "assets/raleway-300-normal-B0PjX2GJ.woff2",
+    "src": "_raleway-300-normal-B0PjX2GJ.woff2"
+  },
+  "_raleway-300-normal-CA-NUC9Y.woff": {
+    "file": "assets/raleway-300-normal-CA-NUC9Y.woff",
+    "src": "_raleway-300-normal-CA-NUC9Y.woff"
+  },
+  "_raleway-400-normal-C5eIEfLm.woff2": {
+    "file": "assets/raleway-400-normal-C5eIEfLm.woff2",
+    "src": "_raleway-400-normal-C5eIEfLm.woff2"
+  },
+  "_raleway-400-normal-sMcq1OIP.woff": {
+    "file": "assets/raleway-400-normal-sMcq1OIP.woff",
+    "src": "_raleway-400-normal-sMcq1OIP.woff"
+  },
+  "_raleway-500-normal-D-8sZNrj.woff2": {
+    "file": "assets/raleway-500-normal-D-8sZNrj.woff2",
+    "src": "_raleway-500-normal-D-8sZNrj.woff2"
+  },
+  "_raleway-500-normal-tXW-zgej.woff": {
+    "file": "assets/raleway-500-normal-tXW-zgej.woff",
+    "src": "_raleway-500-normal-tXW-zgej.woff"
+  },
+  "_raleway-600-normal-BYS3Hyhk.woff": {
+    "file": "assets/raleway-600-normal-BYS3Hyhk.woff",
+    "src": "_raleway-600-normal-BYS3Hyhk.woff"
+  },
+  "_raleway-600-normal-Dim-CLtL.woff2": {
+    "file": "assets/raleway-600-normal-Dim-CLtL.woff2",
+    "src": "_raleway-600-normal-Dim-CLtL.woff2"
+  },
+  "_raleway-700-normal-BVpQLp0x.woff2": {
+    "file": "assets/raleway-700-normal-BVpQLp0x.woff2",
+    "src": "_raleway-700-normal-BVpQLp0x.woff2"
+  },
+  "_raleway-700-normal-JVwBSLev.woff": {
+    "file": "assets/raleway-700-normal-JVwBSLev.woff",
+    "src": "_raleway-700-normal-JVwBSLev.woff"
+  },
+  "_raleway-800-normal-BBfTZwPM.woff": {
+    "file": "assets/raleway-800-normal-BBfTZwPM.woff",
+    "src": "_raleway-800-normal-BBfTZwPM.woff"
+  },
+  "_raleway-800-normal-CKUvXht-.woff2": {
+    "file": "assets/raleway-800-normal-CKUvXht-.woff2",
+    "src": "_raleway-800-normal-CKUvXht-.woff2"
+  },
+  "resources/css/admin.css": {
+    "file": "assets/admin-CecHHBi6.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-HtOGidaH.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-D7K85oVt.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_livewire.esm-CnGXOhCu.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-y6pBVGdL.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_livewire.esm-CnGXOhCu.js"
+    ]
+  }
+}
