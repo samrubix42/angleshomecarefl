@@ -32,6 +32,32 @@ test('careers page shows a message when there are no openings', function () {
     $this->get('/careers')->assertOk()->assertSee('No open positions right now');
 });
 
+test('careers page shows a general application form when there are no openings', function () {
+    $this->get('/careers')->assertOk()->assertSee('Submit Application');
+});
+
+test('anyone can send a general application when there are no openings', function () {
+    Mail::fake();
+    Storage::fake('local');
+    config(['site.notify.careers' => ['hr@example.com']]);
+
+    Livewire::test('job-application-form')
+        ->set('name', 'Maria Lopez')
+        ->set('phone', '(352) 555-0123')
+        ->set('resume', UploadedFile::fake()->create('maria-cv.pdf', 200, 'application/pdf'))
+        ->call('submit')
+        ->assertHasNoErrors()
+        ->assertSet('sent', true);
+
+    $application = JobApplication::sole();
+    expect($application)
+        ->job_opening_id->toBeNull()
+        ->job_title->toBe(JobApplication::GENERAL_TITLE);
+
+    Storage::disk('local')->assertExists($application->resume_path);
+    Mail::assertSent(JobApplicationSubmitted::class, fn ($mail) => $mail->hasTo('hr@example.com'));
+});
+
 test('job page shows the details and the description', function () {
     $job = JobOpening::factory()->create([
         'experience' => '2+ years',

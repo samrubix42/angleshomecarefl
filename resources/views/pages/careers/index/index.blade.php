@@ -36,12 +36,18 @@
             <x-section-heading eyebrow="Open Positions" title="Current openings" />
 
             @if ($jobs->isEmpty())
-                <div class="mx-auto mt-12 max-w-2xl rounded-xl border border-line bg-ink p-10 text-center">
-                    <h3 class="text-xl">No open positions right now</h3>
-                    <p class="mt-3 text-[15px] leading-7">
-                        We don’t have any openings at the moment, but we’re always happy to hear from great caregivers.
-                        Call us on <a href="tel:{{ config('site.phone_href') }}" class="font-semibold text-gold hover:underline">{{ config('site.phone') }}</a>.
-                    </p>
+                <div class="mx-auto mt-12 max-w-2xl rounded-xl border border-line bg-ink p-6 sm:p-10">
+                    <div class="text-center">
+                        <h3 class="text-xl">No open positions right now</h3>
+                        <p class="mt-3 text-[15px] leading-7">
+                            We don’t have any openings at the moment, but we’re always happy to hear from great caregivers.
+                            Send us your details and resume below and we’ll reach out when a position opens up, or call us on
+                            <a href="tel:{{ config('site.phone_href') }}" class="font-semibold text-gold hover:underline">{{ config('site.phone') }}</a>.
+                        </p>
+                    </div>
+                    <div class="mt-8">
+                        <livewire:job-application-form />
+                    </div>
                 </div>
             @else
                 <div class="mx-auto mt-12 grid max-w-5xl gap-5">

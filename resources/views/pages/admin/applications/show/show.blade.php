@@ -54,6 +54,8 @@
                         <dd class="mt-0.5 font-medium text-slate-900">
                             @if ($application->jobOpening)
                                 <a href="{{ route('admin.careers.edit', $application->jobOpening) }}" wire:navigate class="hover:text-brand">{{ $application->job_title }}</a>
+                            @elseif ($application->job_title === \App\Models\JobApplication::GENERAL_TITLE)
+                                {{ $application->job_title }}
                             @else
                                 {{ $application->job_title }} <span class="font-normal text-slate-400">(job deleted)</span>
                             @endif

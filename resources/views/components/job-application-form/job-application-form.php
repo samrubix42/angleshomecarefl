@@ -15,7 +15,7 @@ new class extends Component
     use WithFileUploads;
 
     #[Locked]
-    public int $jobId;
+    public ?int $jobId = null;
 
     public string $name = '';
 
@@ -76,9 +76,9 @@ new class extends Component
 
         $data = $this->validate();
 
-        $job = JobOpening::active()->find($this->jobId);
+        $job = $this->jobId ? JobOpening::active()->find($this->jobId) : null;
 
-        if (! $job) {
+        if ($this->jobId && ! $job) {
             $this->addError('form', 'Sorry, this position is no longer accepting applications.');
 
             return;
@@ -87,8 +87,8 @@ new class extends Component
         RateLimiter::hit($key, 60);
 
         $application = JobApplication::create([
-            'job_opening_id' => $job->id,
-            'job_title' => $job->title,
+            'job_opening_id' => $job?->id,
+            'job_title' => $job?->title ?? JobApplication::GENERAL_TITLE,
             'name' => $data['name'],
             'phone' => $data['phone'],
             'email' => $data['email'] ?: null,

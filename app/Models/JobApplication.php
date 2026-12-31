@@ -36,6 +36,9 @@ class JobApplication extends Model
     /** Resumes are private: stored on the "local" disk (storage/app/private), never in public/. */
     public const RESUME_DISK = 'local';
 
+    /** Job title stored for applications sent when no specific position was chosen. */
+    public const GENERAL_TITLE = 'General Application';
+
     public const STATUSES = [
         'new' => 'New',
         'reviewing' => 'Reviewing',
